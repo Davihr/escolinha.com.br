@@ -43,4 +43,4 @@ $resultado = listar_alunos_com_foto($conexao);
     </tr>
 <?php } ?>
 </table>
-<a href="../../index.php">Voltar ao início</a>
+<a href="../../index.html">Voltar ao início</a>

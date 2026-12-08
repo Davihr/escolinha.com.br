@@ -1,18 +1,165 @@
-*{
-    margin: 0px;
-    padding: 0px;
+* {
+  margin: 0;
+  padding: 0;
 }
-body{
-    font-family: sans-serif;
+html{
+  height: 100%; /*o tom nn ensinou mas eu pesquisei e usei pq o footer tava bugando*/
 }
-.container{
-
+body {
+    min-height: 100%;
+  background: radial-gradient(circle, black, rgb(19, 20, 0));
+  color: white;
+  font-family: sans-serif;
+  display: flex;
+  flex-direction: column;
 }
-header{
-    font-size: 60px;
+header {
+  margin: 100px 20px;
+  text-align: center;
+}
+.h1-geral {
+  font-size: 7rem;
+  font-weight: bold;
+  background: radial-gradient(
+    circle,
+    rgba(255, 252, 77, 0.733),
+    rgb(246, 255, 170)
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  margin: 0 auto;
+  width: fit-content;
+}
+.main-home {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+}
+.sec-home {
+  width: 25%;
+  font-size: 40px;
+  border: 1px solid rgb(246, 255, 170);
+  border-radius: 50px;
+  padding: 20px 10px;
+  margin: 100px 50px;
+  text-align: center;
+}
+.sec-home h2 {
+  color: rgb(246, 255, 170);
+  margin: 20px;
+}
+.sec-home p,
+h2,
+button {
+  margin: 15px 30px 10px;
+}
+.button {
+  background: rgb(246, 255, 170);
+  color: rgb(0, 0, 0);
+  transition: background 0.4s ease; 
+  padding: 10px;
+  border-radius: 10px;
+  font-family: sans-serif;
+  border: 2px solid black;
+  font-size: 17px;
+}
+.button:hover {
+  background: black;
+  color: rgb(246, 255, 170);
+  border: 2px solid rgb(246, 255, 170);
+}
+@keyframes piscar {
+  0% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+footer {
+    font-size: 20px;
+  margin-top: auto;
+  padding: 20px;
+  color: rgb(246, 255, 170);
+}
+.form-gravar{
+    color: rgb(246, 255, 170);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
     text-align: center;
+}
+.form-gravar label{
+    font-size: 20px;
+    margin: 10px;
+}
+.form-gravar input{
+    width: 25%;
+    height: 35px;
+    margin: 5px;
+    border: 2px solid rgb(246, 255, 170);
+    border-radius: 10px;
     background-color: black;
-    color: white;
-    padding-top: 70px;
-    padding-bottom: 70px;
+    color: rgb(246, 255, 170);
+  transition: background 0.7s ease; 
+  font-size: 20px;
+  text-align: center;
+}
+.form-gravar input:focus{
+    background-color: rgb(246, 255, 170);
+    color: black;
+    border: 2px solid black;
+    outline: none;
+}
+.form-gravar .input-foto {
+  background-color: transparent;
+  border: none; 
+  width: auto; 
+  height: auto;
+  font-size: 20px;
+}
+.form-gravar .input-foto:focus {
+  background-color: transparent;
+  color: rgb(246, 255, 170);
+  border: none;
+  outline: none;
+}
+.input-foto::file-selector-button{
+  background-color:  rgb(246, 255, 170);
+  color: black;
+  font-family: sans-serif;
+  transition: background 0.7s ease; 
+  border-radius: 10px;
+  padding: 2px 10px;
+  border: 2px solid rgb(246, 255, 170);
+}
+.input-foto::file-selector-button:hover {
+  background-color: black;
+  color: rgb(246, 255, 170);
+  border: 2px solid rgb(246, 255, 170);
+}
+.link-gravar{
+    color: rgb(246, 255, 170);
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 20px;  
+  transition: color 0.7s ease; 
+}
+.link-gravar:hover{
+    color: rgba(212, 211, 117, 0.733);
+}
+.texts-php{
+    color: rgb(246, 255, 170);
+    text-align: center;
+    font-size: 15px;
+    margin: 20px;
 }
