@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Página Inicial</title>
     <link rel="stylesheet" href="style/style.css" />
-    <link rel="stylesheet" href="style/style-index.css" />
+    <link rel="stylesheet" href="style/home   .css" />
   </head>
   <body>
     <header>
