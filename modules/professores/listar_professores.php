@@ -20,7 +20,7 @@ $resultado = listar_professores_com_foto($conexao);
         <h1 class="h1-geral">Prof. Cadastrados</h1>
         <nav class="navegacao">
             <a class="link-listar" href="../../index.html">Início</a>
-            <a class="link-listar" href="gravar_professor">Cadastrar</a>
+            <a class="link-listar" href="gravar_professor.php">Cadastrar</a>
         </nav>
     </header>
     <main>
