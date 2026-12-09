@@ -11,6 +11,10 @@
 <body>
     <header>
         <h1 class="h1-geral">Cadastro de aluno</h1>
+        <nav class="navegacao">
+            <a class="link-listar" href="../../index.html">Início</a>
+            <a class="link-listar" href="listar_alunos.php">Ver Lista</a>
+        </nav>
     </header>
     <main>
         <form class="form-gravar" method="POST" enctype="multipart/form-data">
@@ -23,37 +27,36 @@
                 accept="image/jpeg,image/png,image/webp" required><br><br>
             <button class="button" type="submit">Cadastrar Aluno</button>
         </form>
-        <a class="link-gravar" href="../../index.html">Voltar ao início</a>
         <div class="texts-php">
-        <?php
-        // Inclui a conexão e as funções. 
-        require_once __DIR__ . "/../../config/conexao.php";
-        require_once __DIR__ . "/../../include/functions.php";
-        // Verifica se o formulário foi enviado. 
-        if ($_SERVER["REQUEST_METHOD"] == "POST") {
-            // Recebe os dados enviados pelo formulário. 
-            $nome = trim($_POST["nome"]);
-            $cpf = trim($_POST["cpf"]);
-            $curso = trim($_POST["curso"]);
-            $login = trim($_POST["login"]);
-            $senha = $_POST["senha"];
-            // Chama a função que está em functions.php. 
-            // A chamada original de cadastro permanece igual.
-            if (gravar_aluno($conexao, $nome, $cpf, $curso, $login, $senha)) {
-                // Salva a imagem na pasta uploads.
-                $foto = enviar_foto($_FILES["foto"], __DIR__ . "/../../data/uploads");
-                if ($foto !== false) {
-                    // Associa o nome do arquivo ao aluno cadastrado.
-                    atualizar_foto_aluno($conexao, md5($cpf), $foto);
-                    echo "<p>Aluno cadastrado com foto!</p>";
+            <?php
+            // Inclui a conexão e as funções. 
+            require_once __DIR__ . "/../../config/conexao.php";
+            require_once __DIR__ . "/../../include/functions.php";
+            // Verifica se o formulário foi enviado. 
+            if ($_SERVER["REQUEST_METHOD"] == "POST") {
+                // Recebe os dados enviados pelo formulário. 
+                $nome = trim($_POST["nome"]);
+                $cpf = trim($_POST["cpf"]);
+                $curso = trim($_POST["curso"]);
+                $login = trim($_POST["login"]);
+                $senha = $_POST["senha"];
+                // Chama a função que está em functions.php. 
+                // A chamada original de cadastro permanece igual.
+                if (gravar_aluno($conexao, $nome, $cpf, $curso, $login, $senha)) {
+                    // Salva a imagem na pasta uploads.
+                    $foto = enviar_foto($_FILES["foto"], __DIR__ . "/../../data/uploads");
+                    if ($foto !== false) {
+                        // Associa o nome do arquivo ao aluno cadastrado.
+                        atualizar_foto_aluno($conexao, md5($cpf), $foto);
+                        echo "<p>Aluno cadastrado com foto!</p>";
+                    } else {
+                        echo "<p>Aluno cadastrado, mas houve erro ao enviar a foto.</p>";
+                    }
                 } else {
-                    echo "<p>Aluno cadastrado, mas houve erro ao enviar a foto.</p>";
+                    echo "<p>Erro ao cadastrar aluno.</p>";
                 }
-            } else {
-                echo "<p>Erro ao cadastrar aluno.</p>";
             }
-        }
-        ?>
+            ?>
         </div>
     </main>
     <footer>

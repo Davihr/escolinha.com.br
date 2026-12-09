@@ -11,6 +11,10 @@
 <body>
     <header>
         <h1 class="h1-geral">Cadastro de professor</h1>
+        <nav class="navegacao">
+        <a class="link-listar" href="../../index.html">Início</a>
+        <a class="link-listar" href="listar_professores.php">Ver Lista</a>
+        </nav>
     </header>
     <main>
         <form class="form-gravar" method="POST" enctype="multipart/form-data">
@@ -23,7 +27,6 @@
                 accept="image/jpeg,image/png,image/webp" required><br><br>
             <button class="button" type="submit">Cadastrar Professor</button>
         </form>
-        <a class="link-gravar" href="../../index.html">Voltar ao início</a>
         <div class="texts-php">
             <?php
             require_once __DIR__ . "/../../config/conexao.php";
